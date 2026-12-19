@@ -2,6 +2,7 @@ package main
 
 import (
 	"fader_motor_controller/fader"
+	"fader_motor_controller/pid"
 	"machine"
 	"time"
 )
@@ -28,9 +29,17 @@ const (
 var fader1 fader.Fader
 var fader2 fader.Fader
 
+var pidConf = pid.PIDConfig{
+	Kp:     0,
+	Ki:     0,
+	Kd:     0,
+	MinOut: -100,
+	MaxOut: 100,
+}
+
 func main() {
-	fader1 = fader.NewFader("Fader 1", f1Inverted, f1Pot, f1Enable, f1In1, f1In2, machine.PWM0)
-	fader2 = fader.NewFader("Fader 2", f2Inverted, f2Pot, f2Enable, f2In1, f2In2, machine.PWM3)
+	fader1 = fader.NewFader("Fader 1", f1Inverted, f1Pot, f1Enable, f1In1, f1In2, machine.PWM0, pidConf)
+	fader2 = fader.NewFader("Fader 2", f2Inverted, f2Pot, f2Enable, f2In1, f2In2, machine.PWM3, pidConf)
 	if !fader1.Configure() {
 		println("Fader 1 initialization failed")
 		return
