@@ -30,9 +30,15 @@ var fader1 Fader
 var fader2 Fader
 
 func main() {
-	if !initialize() {
-		println("INITIALIZATION FAILED")
-		time.Sleep(time.Second)
+	fader1 = NewFader("Fader 1", f1Pot, f1Enable, f1In1, f1In2, machine.PWM0)
+	fader2 = NewFader("Fader 2", f2Pot, f2Enable, f2In1, f2In2, machine.PWM3)
+	if !fader1.Configure() {
+		println("Fader 1 initialization failed")
+		return
+	}
+	if !fader2.Configure() {
+		println("Fader 2 initialization failed")
+		return
 	}
 
 	time.Sleep(500 * time.Millisecond)
