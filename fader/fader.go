@@ -39,6 +39,7 @@ type Fader struct {
 	maximumRaw int
 
 	// state
+	enabled        bool
 	targetPosition float64
 }
 
@@ -52,6 +53,7 @@ func NewFader(name string, inverted bool, potPin machine.Pin, enablePin machine.
 		in2Pin:    in2Pin,
 		pwm:       pwmGroup,
 		pid:       pid.NewPID(pidConf),
+		enabled:   false,
 	}
 }
 
@@ -88,11 +90,12 @@ func (f *Fader) SetPosition(position float64) {
 	if !f.calibrated {
 		return
 	}
+	f.enabled = true
 	f.targetPosition = util.Clamp(position, 0, 100)
 }
 
 func (f *Fader) Periodic() {
-	if !f.calibrated {
+	if !f.calibrated || !f.enabled {
 		return
 	}
 
@@ -105,4 +108,9 @@ func (f *Fader) Periodic() {
 	} else {
 		f.motor.Stop()
 	}
+}
+
+func (f *Fader) Stop() {
+	f.motor.Stop()
+	f.enabled = false
 }

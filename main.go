@@ -23,7 +23,7 @@ var (
 
 const (
 	LoopPeriod  = time.Millisecond
-	PrintPeriod = 250 * time.Millisecond
+	PrintPeriod = 250 * LoopPeriod
 )
 
 var fader1 fader.Fader
@@ -36,6 +36,18 @@ var pidConf = pid.PIDConfig{
 	MinOut: -100,
 	MaxOut: 100,
 }
+
+type State int
+
+const (
+	Calibrating State = iota
+	Following
+	CommandTarget
+	Manual
+)
+
+var currentState State = Calibrating
+var targetPosition float64 = 0
 
 func main() {
 	fader1 = fader.NewFader("Fader 1", f1Inverted, f1Pot, f1Enable, f1In1, f1In2, machine.PWM0, pidConf)
@@ -51,22 +63,69 @@ func main() {
 
 	time.Sleep(500 * time.Millisecond)
 
-	println()
-	print("Calibrating faders...")
-
-	fader1OK := fader1.Calibrate()
-	fader2OK := fader2.Calibrate()
-
-	if !fader1OK || !fader2OK {
-		println("CALIBRATION FAILED")
-		time.Sleep(time.Second)
-	}
-
-	println()
-	println("Calibration complete")
-	println()
+	lastPrintTime := time.Now()
 
 	for {
+		serialPeriodic()
+
+		switch currentState {
+		case Calibrating:
+			println()
+			print("Calibrating faders...")
+
+			fader1OK := fader1.Calibrate()
+			fader2OK := fader2.Calibrate()
+
+			if !fader1OK || !fader2OK {
+				println("CALIBRATION FAILED")
+				time.Sleep(time.Second)
+			}
+
+			println()
+			println("Calibration complete")
+			println()
+			currentState = Following
+			break
+		case Following:
+			fader2.SetPosition(fader1.GetPosition())
+			break
+		case CommandTarget:
+			fader1.SetPosition(targetPosition)
+			fader2.SetPosition(targetPosition)
+			break
+		case Manual:
+			fader1.Stop()
+			fader2.Stop()
+			break
+		}
+
+		fader1.Periodic()
+		fader2.Periodic()
+
+		if time.Since(lastPrintTime) >= PrintPeriod {
+			lastPrintTime = time.Now()
+			print("State: ")
+			switch currentState {
+			case Calibrating:
+				print("Calibrating")
+				break
+			case Following:
+				print("Following")
+				break
+			case Manual:
+				print("Manual")
+				break
+			}
+			print(" | ")
+			print("Master: ")
+			print(fader1.GetPosition())
+			print("% | Follower: ")
+			print(fader2.GetPosition())
+			print("% | Target: ")
+			print(targetPosition)
+			println("%")
+		}
+
 		time.Sleep(LoopPeriod)
 	}
 }
