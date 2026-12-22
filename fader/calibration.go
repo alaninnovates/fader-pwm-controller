@@ -25,6 +25,8 @@ func configurePwm(
 		println("PWM channel configuration failed")
 		return 0, false
 	}
+	println("Configured PWM channel")
+	println(channel)
 	return channel, true
 }
 
@@ -41,7 +43,7 @@ func (f *Fader) Configure() bool {
 	f.motor.Configure()
 
 	if err := f.pot.Configure(machine.ADCConfig{}); err != nil {
-		println("Master ADC configuration failed")
+		println("ADC configuration failed")
 		return false
 	}
 	return true
@@ -69,8 +71,9 @@ func (f *Fader) seekEndpoint(
 		time.Sleep(10 * time.Millisecond)
 
 		currentRaw := f.readPot()
+		// println(currentRaw)
 
-		if util.Abs(currentRaw-lastRaw) >= 2 {
+		if util.Abs(currentRaw-lastRaw) >= 50 {
 			lastMovement = time.Now()
 		}
 

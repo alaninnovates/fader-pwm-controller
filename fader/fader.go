@@ -94,6 +94,20 @@ func (f *Fader) SetPosition(position float64) {
 	f.targetPosition = util.Clamp(position, 0, 100)
 }
 
+func applyDeadband(speed float32, minPWM float32) int32 {
+	if speed == 0 {
+		return 0
+	}
+
+	if speed < 0 {
+		mapped := minPWM + (-speed/100.0)*(100.0-minPWM)
+		return -int32(mapped)
+	}
+
+	mapped := minPWM + (speed/100.0)*(100.0-minPWM)
+	return int32(mapped)
+}
+
 func (f *Fader) Periodic() {
 	if !f.calibrated || !f.enabled {
 		return
@@ -101,10 +115,12 @@ func (f *Fader) Periodic() {
 
 	currentPosition := f.GetPosition()
 	output := f.pid.Update(float32(f.targetPosition), float32(currentPosition))
-	if output > 0 {
-		f.motor.Forward(uint32(output))
-	} else if output < 0 {
-		f.motor.Backward(uint32(-output))
+	// println(output)
+	pwmOutput := applyDeadband(output, 60.0)
+	if pwmOutput > 0 {
+		f.motor.Forward(uint32(pwmOutput))
+	} else if pwmOutput < 0 {
+		f.motor.Backward(uint32(-pwmOutput))
 	} else {
 		f.motor.Stop()
 	}

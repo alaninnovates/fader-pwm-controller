@@ -30,14 +30,18 @@ func processCommand(command string) {
 	switch command {
 	case "h":
 		printHelp()
+		break
 	case "m":
 		currentState = Manual
 		println("Manual mode enabled")
+		break
 	case "f":
 		currentState = Following
 		println("Follow mode enabled")
+		break
 	case "c":
 		currentState = Calibrating
+		break
 	default:
 		if strings.HasPrefix(command, "t ") {
 			value, err := strconv.ParseFloat(
@@ -48,11 +52,11 @@ func processCommand(command string) {
 				println("Invalid target")
 				return
 			}
-			targetPosition := util.Clamp(value, 0, 100)
+			targetPosition = util.Clamp(value, 0, 100)
 
 			print("Target set to: ")
 			println(targetPosition)
-
+			currentState = CommandTarget
 		} else if command != "" {
 			println("Unknown command. Enter h for help.")
 		}
