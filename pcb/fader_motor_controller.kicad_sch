@@ -5346,7 +5346,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Module:RaspberryPi_Pico_Common_Unspecified"
+		(property "Footprint" "Module:RaspberryPi_Pico_Common_THT"
 			(at 52.07 113.03 0)
 			(hide yes)
 			(show_name no)

@@ -540,7 +540,7 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "../../Downloads/",
+      "plot": "../../../../Downloads/",
       "specctra_dsn": "",
       "vrml": ""
     },
