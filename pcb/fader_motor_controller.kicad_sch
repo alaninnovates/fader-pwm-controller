@@ -4203,7 +4203,7 @@
 		)
 		(uuid "10432085-420e-4516-ad22-61f67f7c6521")
 	)
-	(label "MOT_1A"
+	(label "MOT_1B"
 		(at 148.59 60.96 180)
 		(effects
 			(font
@@ -4223,7 +4223,7 @@
 		)
 		(uuid "1122ac08-3479-46af-b7bd-50282e6148cf")
 	)
-	(label "M1_ENABLE"
+	(label "M1_2"
 		(at 85.09 53.34 180)
 		(effects
 			(font
@@ -4263,7 +4263,7 @@
 		)
 		(uuid "5910d742-f8bf-4355-a00f-c8618dac13ee")
 	)
-	(label "PWM1"
+	(label "PWM2"
 		(at 16.51 88.9 0)
 		(effects
 			(font
@@ -4293,7 +4293,7 @@
 		)
 		(uuid "69871a63-249a-4497-9785-f22014507e9f")
 	)
-	(label "BTN1_LED-"
+	(label "BTN2"
 		(at 16.51 78.74 0)
 		(effects
 			(font
@@ -4333,7 +4333,7 @@
 		)
 		(uuid "7b752ec3-fe7b-4c04-8c72-0407ebd16dc0")
 	)
-	(label "M1_2"
+	(label "M1_ENABLE"
 		(at 85.09 58.42 180)
 		(effects
 			(font
@@ -4353,7 +4353,7 @@
 		)
 		(uuid "877077f1-521e-4a98-a309-636b865e576a")
 	)
-	(label "MOT_1B"
+	(label "MOT_1A"
 		(at 148.59 55.88 180)
 		(effects
 			(font
@@ -4383,7 +4383,7 @@
 		)
 		(uuid "a3a36061-2d84-4dbe-9bef-621087eb2b1d")
 	)
-	(label "M2_ENABLE"
+	(label "M2_2"
 		(at 16.51 68.58 0)
 		(effects
 			(font
@@ -4393,7 +4393,7 @@
 		)
 		(uuid "a609d447-4c4c-41a1-81de-b92d6bf28f5f")
 	)
-	(label "M2_2"
+	(label "M2_ENABLE"
 		(at 16.51 73.66 0)
 		(effects
 			(font
@@ -4413,7 +4413,7 @@
 		)
 		(uuid "a7048f92-5ca4-4748-89b7-e6e5f157e59f")
 	)
-	(label "PWM2"
+	(label "PWM1"
 		(at 16.51 86.36 0)
 		(effects
 			(font
@@ -4503,7 +4503,7 @@
 		)
 		(uuid "f6c495cf-6e07-4cf4-a3a2-060215c15595")
 	)
-	(label "BTN2"
+	(label "BTN1_LED-"
 		(at 16.51 81.28 0)
 		(effects
 			(font
